@@ -1,7 +1,13 @@
-import PropTypes from 'prop-types';
+import { useDispatch, useSelector } from 'react-redux';
+import { changeFilter } from '../../redux/filtersSlice';
 import css from './SearchBox.module.css';
+import { selectFilter } from '../../redux/selectors';
 
-const SearchBox = ({ value, handleSearch }) => {
+const SearchBox = () => {
+  const dispatch = useDispatch();
+
+  const filterValue = useSelector(selectFilter);
+
   return (
     <div className={css.searchWrap}>
       <label htmlFor="keyword">Find contacts by name</label>
@@ -9,16 +15,11 @@ const SearchBox = ({ value, handleSearch }) => {
         id="keyword"
         type="text"
         className={css.search}
-        value={value}
-        onChange={evt => handleSearch(evt.target.value)}
+        value={filterValue}
+        onChange={evt => dispatch(changeFilter(evt.target.value))}
       />
     </div>
   );
-};
-
-SearchBox.propTypes = {
-  value: PropTypes.string,
-  handleSearch: PropTypes.func.isRequired,
 };
 
 export default SearchBox;
